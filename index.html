@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#79d2e8">
-<title>Um convite pra Giulia</title>
+<title>Um convite pra Kakauzinha</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 28C4 19 3 13 5 9c3-5 9-4 11 1 2-5 8-6 11-1 2 4 1 10-11 19z' fill='%23e6336f' stroke='%232b1533' stroke-width='2.5'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +72,15 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .balao::after{content:"";position:absolute;left:calc(50% - var(--dx,0px));bottom:-13px;width:18px;height:18px;margin-left:-9px;background:#fff;border:solid var(--tinta);border-width:0 4px 4px 0;rotate:45deg}
 .balao.on{opacity:1;scale:1}
 
+/* segredos do cenário: o JS liga .espia de vez em quando */
+.segredo{cursor:pointer;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.girafa{transform:translateY(180px)}.dentinho{transform:translateY(105px)}.dentinho-mesa{transform:translateY(90px)}
+.segredo.espia{transform:none}
+.girafa .cara{transform-box:fill-box;transform-origin:50% 100%;animation:pende 1.6s ease-in-out infinite alternate}
+.pomo{visibility:hidden;transition:none}.pomo.espia{visibility:visible;animation:voo 3.4s ease-in-out both}
+.asa{transform-box:fill-box;animation:asa .09s linear infinite alternate}.asa-e{transform-origin:100% 100%}.asa-d{transform-origin:0 100%}
+.castelo{fill:#4dab7d}.castelo-luz{fill:none}.noite .castelo{fill:#183f4d}.noite .tijolo{fill:#8a3d3c}.noite .castelo-luz{fill:#ffd95e}
+
 /* botões */
 .botao{display:inline-block;padding:.62em 1.3em .5em;border:5px solid var(--tinta);border-radius:999px;background:var(--rosa);color:#fff;font-weight:900;font-size:1.3rem;line-height:1.1;text-decoration:none;box-shadow:0 7px 0 var(--tinta);transition:transform .12s,box-shadow .12s}
 .botao:active{transform:translateY(6px);box-shadow:0 1px 0 var(--tinta)}
@@ -99,33 +108,36 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .jantar svg{display:block;width:100%;overflow:visible}
 .chama{transform-box:fill-box;transform-origin:50% 100%;animation:chama .35s ease-in-out infinite alternate}
 .vapor{animation:vapor 2.2s ease-in-out infinite}
-.toalha{position:absolute;z-index:-1;inset:0;padding:38px 14px max(18px,env(safe-area-inset-bottom));border-top:5px solid var(--tinta);text-align:center;background:conic-gradient(#ff9dbb 25%,#ffc6d7 0 50%,#ff9dbb 0 75%,#fff 0) 50% 0/56px 56px}
-.dias{display:flex;justify-content:center;gap:8px;margin:0 auto 20px;max-width:540px}
-.dia{flex:1;min-width:0;padding:.7em 0 .55em;border:4px solid var(--tinta);border-radius:14px;background:#fff;font-weight:800;font-size:1rem;line-height:1.1;box-shadow:0 5px 0 var(--tinta);transition:transform .22s cubic-bezier(.3,1.8,.5,1),background-color .15s}
-.dia b{display:block;font-weight:900;font-size:1.7rem}
-.outra{flex:1.75}.dia.outra b{font-size:1.25rem;line-height:1.7rem}
-.dia[aria-checked=true]{background:var(--sol);transform:translateY(-8px) rotate(-3deg)}
+.toalha{position:absolute;z-index:-1;inset:0;padding:30px 14px max(18px,env(safe-area-inset-bottom));border-top:5px solid var(--tinta);text-align:center;background:conic-gradient(#ff9dbb 25%,#ffc6d7 0 50%,#ff9dbb 0 75%,#fff 0) 50% 0/56px 56px}
+.dias{display:grid;grid-template-columns:repeat(4,1fr);gap:11px 8px;margin:0 auto 18px;max-width:420px}
+@media (min-width:700px){.dias{grid-template-columns:repeat(8,1fr);max-width:780px}}
+.dia{min-width:0;padding:.4em 0 .25em;border:4px solid var(--tinta);border-radius:14px;background:#fff;font-weight:800;font-size:1rem;line-height:1.1;box-shadow:0 5px 0 var(--tinta);transition:transform .22s cubic-bezier(.3,1.8,.5,1),background-color .15s}
+.dia b{display:block;font-weight:900;font-size:1.6rem}
+.dia.outra b{font-size:clamp(.88rem,4.1vw,1.08rem);line-height:1.76rem}
+.dia[aria-checked=true]{background:var(--sol);transform:translateY(-4px) rotate(-3deg)}
 .junto{white-space:nowrap}
 .recado{max-width:21em;margin:4px auto 16px;padding:.8em 1.1em .7em;border:4px solid var(--tinta);border-radius:20px;background:#fff;font-weight:800;font-size:1.12rem;text-wrap:balance}
 .plano-b{display:flex;flex-direction:column;align-items:center;gap:14px}
 .link{padding:.4em .9em;border:0;border-radius:99px;background:#fff;text-decoration:underline;font-weight:800}
 .coracao{position:absolute;z-index:6;left:0;top:0;width:28px;height:28px;pointer-events:none;will-change:transform}
 
+@keyframes voo{0%{transform:translate(360px,250px)}22%{transform:translate(462px,212px)}38%{transform:translate(480px,300px)}62%{transform:translate(716px,215px)}80%{transform:translate(752px,320px)}100%{transform:translate(850px,190px)}}
+@keyframes asa{from{transform:rotate(-14deg)}to{transform:rotate(14deg) scaleY(.6)}}
 @keyframes vagar{from{transform:translateX(-40px)}to{transform:translateX(60px)}}
 @keyframes balanco{from{transform:rotate(-1.5deg)}to{transform:rotate(2deg)}}
 @keyframes piscar{from{opacity:.45}to{opacity:1}}
 @keyframes respira{from{transform:scale(1)}to{transform:scale(1.02,.975)}}
 @keyframes pende{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
 @keyframes pisca{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-@keyframes aceno{from{transform:rotate(-112deg) scale(1.35)}to{transform:rotate(-142deg) scale(1.35)}}
+@keyframes aceno{from{transform:rotate(-94deg) scale(1.35)}to{transform:rotate(-120deg) scale(1.35)}}
 @keyframes corrida{from{transform:rotate(7deg) translateY(0)}to{transform:rotate(9deg) translateY(-12px)}}
 @keyframes passo{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
 @keyframes agarra{from{transform:rotate(-62deg)}to{transform:rotate(-84deg)}}
 @keyframes agarra2{from{transform:rotate(-100deg)}to{transform:rotate(-122deg)}}
 @keyframes voa{from{transform:rotate(6deg)}to{transform:rotate(12deg)}}
 @keyframes pulo{from{transform:scale(1.04,.95)}to{transform:translateY(-20px) scale(.98,1.03)}}
-@keyframes viva-e{from{transform:rotate(122deg) scale(1.35)}to{transform:rotate(146deg) scale(1.35)}}
-@keyframes viva-d{from{transform:rotate(-122deg) scale(1.35)}to{transform:rotate(-146deg) scale(1.35)}}
+@keyframes viva-e{from{transform:rotate(94deg) scale(1.35)}to{transform:rotate(118deg) scale(1.35)}}
+@keyframes viva-d{from{transform:rotate(-94deg) scale(1.35)}to{transform:rotate(-118deg) scale(1.35)}}
 @keyframes bate{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.13)}40%{transform:scale(1.04)}}
 @keyframes saltita{from{transform:rotate(-5deg)}to{transform:translateY(-9px) rotate(5deg)}}
 @keyframes treme{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
@@ -133,13 +145,18 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @keyframes vapor{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-9px)}}
 
 @media (max-height:560px){.titulo{font-size:1.5rem;top:12px;max-width:none}.mesa{min-height:215px}.toalha{padding-top:26px}.dias{margin-bottom:12px}.dia b{font-size:1.2rem}.dia{padding:.3em 0 .2em}:root{--alt:clamp(150px,46dvh,260px)}.sim{bottom:18px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.pomo{transform:translate(462px,230px)}}
 </style>
 </head>
 <body>
 <main id="palco" class="palco">
 
   <svg class="cenario" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><g id="dente" stroke="#2b1533" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#fff" d="M0-30q12-9 23 0 10 12 2 32-3 10-5 26-3 12-9 0-3-16-11-16t-11 16q-6 12-9 0-2-16-5-26-8-20 2-32 11-9 23 0z"/>
+      <g fill="#ff7f94" stroke="none"><circle cx="-16" cy="-3" r="4"/><circle cx="16" cy="-3" r="4"/></g><g fill="#2b1533" stroke="none"><circle cx="-9" cy="-11" r="3.6"/><circle cx="9" cy="-11" r="3.6"/></g><path fill="none" stroke-width="3.5" d="M-7-2q7 7 14 0"/>
+      <path stroke-width="10" d="M-31 26v-56"/><path stroke="#2fb5c9" stroke-width="4.5" d="M-31 26v-56"/><path fill="#fff" stroke-width="3" d="M-30-38h10v18h-10z"/>
+    </g></defs>
     <rect class="ceu" width="1200" height="800"/>
     <g class="estrelas" fill="#fff3c4">
       <circle cx="455" cy="60" r="3"/><circle cx="520" cy="150" r="2"/><circle cx="585" cy="40" r="2.5"/><circle cx="648" cy="120" r="3"/><circle cx="742" cy="190" r="2.5"/><circle cx="430" cy="240" r="2.5"/><circle cx="300" cy="90" r="3"/><circle cx="180" cy="180" r="2.5"/><circle cx="880" cy="70" r="3"/><circle cx="1010" cy="160" r="2.5"/><circle cx="1110" cy="60" r="3"/><circle cx="80" cy="60" r="2.5"/>
@@ -147,7 +164,16 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
     <circle class="astro" cx="725" cy="262" r="46"/>
     <g class="nuvem n1"><path d="M330 300q4-34 38-30 14-34 50-20 30-8 36 24 28 2 26 26z"/></g>
     <g class="nuvem n2"><path d="M800 200q4-30 34-27 14-30 46-18 28-6 32 22 26 2 24 23z"/></g>
+    <g class="castelo" transform="translate(4 -40)"><path d="M692 480v-112h8v-26l10-20 10 20v14h8v-34l12-26 12 26v34h8v-20l9-18 9 18v144z"/><path class="castelo-luz" d="M707 346h6v10h-6zM737 330h6v12h-6zM737 356h6v10h-6zM766 352h6v10h-6z"/></g>
     <path class="morro" d="M0 470Q180 330 380 420T760 390t440 50v110H0z"/>
+    <g class="segredo girafa" data-segredo="girafa" stroke="#2b1533" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#ffc94d" d="M438 420l6-146h26l10 146z"/>
+      <g fill="#b8692e" stroke="none"><path d="M449 304l11-3 4 11-10 5zM462 324l9 2 1 13-10-2zM446 334l10 2 1 13-11 1z"/></g>
+      <g class="cara"><path fill="none" d="M446 232l-3-18M464 232l3-18"/><g fill="#b8692e" stroke-width="4"><circle cx="443" cy="211" r="5"/><circle cx="467" cy="211" r="5"/></g>
+        <path fill="#ffc94d" d="M436 244q-18-12-24-2 6 14 24 12zM474 244q18-12 24-2-6 14-24 12z"/>
+        <path fill="#ffc94d" d="M434 246q2-18 21-18t21 18q0 14-5 24h-32q-5-10-5-24z"/><path fill="#ffe9c2" d="M433 278q0-14 22-14t22 14q0 15-22 15t-22-15z"/>
+        <path fill="none" stroke-width="3.5" d="M446 282q9 6 18 0"/><g fill="#2b1533" stroke="none"><circle cx="445" cy="249" r="4.5"/><circle cx="465" cy="249" r="4.5"/><circle cx="449" cy="272" r="2"/><circle cx="461" cy="272" r="2"/></g></g>
+    </g>
     <g class="casas" stroke="#2b1533" stroke-width="5" stroke-linejoin="round">
       <path fill="#8f74dc" d="M40 380h130v130H40z"/><path fill="#e6336f" d="M24 382l82-52 80 52z"/>
       <path fill="#ffc94d" d="M200 350h140v160H200z"/><path fill="#c95a3a" d="M184 352l86-54 86 54z"/>
@@ -156,62 +182,88 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
       <path fill="#fff" d="M609 360h104v150H609z"/><path fill="#e6336f" d="M596 362l66-46 66 46z"/>
       <path fill="#ff86ab" d="M880 360h130v150H880z"/><path fill="#8f74dc" d="M864 362l82-54 80 54z"/>
       <path fill="#ffc94d" d="M1030 390h130v120h-130z"/><path fill="#c95a3a" d="M1016 392l80-50 80 50z"/>
-      <g class="janelas"><path d="M80 412h42v40H80zM232 384h32v40h-32zM286 384h32v40h-32zM418 398h28v36h-28zM464 398h28v36h-28zM540 428h42v34h-42zM630 386h24v36h-24zM672 386h24v36h-24zM904 392h34v40h-34zM956 392h34v40h-34zM1070 418h48v38h-48z"/></g>
+      <g class="janelas"><path d="M80 412h42v40H80zM232 384h32v40h-32zM286 384h32v40h-32zM540 428h42v34h-42zM630 386h24v36h-24zM672 386h24v36h-24zM904 392h34v40h-34zM956 392h34v40h-34zM1070 418h48v38h-48z"/></g>
     </g>
+    <g class="segredo dentinho" data-segredo="dente"><use href="#dente" transform="translate(738 458)"/></g>
     <g stroke="#2b1533" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
       <g class="coqueiro"><path fill="#a9683f" d="M768 510q-10-90 14-176l16 4q-18 88-6 172z"/><path class="folha" d="M790 336q-60-44-98 10 50-18 98-10zM790 336q-50 6-62 66 30-46 62-66zM790 336q10-66 76-50-46 10-76 50zM790 336q62-20 86 40-40-34-86-40zM790 336q38 24 28 78-22-40-28-78z"/></g>
     </g>
     <rect class="calcada" y="508" width="1200" height="300"/>
     <path d="M0 508h1200" stroke="#2b1533" stroke-width="5"/>
     <path class="onda" fill="none" stroke-width="9" stroke-linecap="round" d="M0 540q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0"/>
+    <g class="plataforma" stroke="#2b1533" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path class="tijolo" fill="#b9553f" d="M424 398h66v140h-66z"/><path fill="none" stroke="#7d3029" stroke-width="2" d="M424 412h66M424 426h66M424 440h66M424 454h66M424 468h66M424 482h66M424 496h66M424 510h66M424 524h66M424 538h66M435 412v14M457 412v14M479 412v14M446 426v14M468 426v14M435 440v14M457 440v14M479 440v14M446 454v14M468 454v14M435 468v14M457 468v14M479 468v14M446 482v14M468 482v14M435 496v14M457 496v14M479 496v14M446 510v14M468 510v14M435 524v14M457 524v14M479 524v14"/><path fill="none" d="M424 398h66v140h-66z"/>
+      <path fill="#d9c3a0" d="M418 388h78v12h-78z"/>
+      <rect x="421" y="408" width="72" height="55" rx="5" fill="#1d1a2b"/><rect x="425.500" y="412.500" width="63" height="46" rx="2" fill="none" stroke="#f3b52e" stroke-width="2"/>
+      <g fill="#fff3d6" stroke="none" text-anchor="middle" font-family="'Times New Roman',Times,serif" font-weight="700"><text x="457" y="424" font-size="8.500" textLength="55" lengthAdjust="spacingAndGlyphs">PLATAFORMA</text><text x="446" y="453" font-size="32">9</text><text x="461" y="440" font-size="15">3</text><text x="474" y="454" font-size="15">4</text></g><path stroke="#fff3d6" stroke-width="2" d="M460 452l14-18"/>
+      <path fill="none" stroke-width="7" d="M458 533h48l6-40h7"/><path fill="none" stroke="#c9ced8" stroke-width="3" d="M458 533h48l6-40h7"/>
+      <path fill="#8a4a2b" d="M456 505h46v25h-46z"/><path fill="none" stroke="#f3b52e" stroke-width="3" d="M466 507v21M492 507v21"/><path fill="#f3b52e" stroke-width="2" d="M475 513h8v7h-8z"/>
+      <path fill="#fff" stroke-width="3" d="M466 503q-3-24 12-25 15 1 12 25z"/><g fill="#ffc94d" stroke-width="1.800"><circle cx="473.500" cy="487" r="3.600"/><circle cx="482.500" cy="487" r="3.600"/></g><path fill="#f0772f" stroke-width="1.500" d="M476 491h4l-2 4z"/>
+      <path fill="none" stroke="#f3b52e" stroke-width="2" d="M460 504v-20q0-15 18-15t18 15v20zM469 504v-32M487 504v-32M478 469v-5"/>
+      <circle cx="470" cy="541" r="6" fill="#5b5670"/><circle cx="500" cy="541" r="6" fill="#5b5670"/>
+    </g>
+    <g class="segredo pomo" data-segredo="pomo" stroke="#2b1533" stroke-width="3" stroke-linejoin="round"><circle r="30" fill="transparent" stroke="none"/><path class="asa asa-e" fill="#fff" d="M-8-2q-12-20-34-18 4 8 10 9-2 6 6 8 6 6 18 1z"/><path class="asa asa-d" fill="#fff" d="M8-2q12-20 34-18-4 8-10 9 2 6-6 8-6 6-18 1z"/><circle r="10.5" fill="#f3b52e"/><path fill="none" stroke="#fff3c4" d="M-5-3q2-4 6-4"/></g>
     <g class="varal">
       <path fill="none" stroke="#2b1533" stroke-width="4" d="M0 250Q200 330 400 250T800 250t400 0"/>
       <g fill="#ffd95e" stroke="#2b1533" stroke-width="3"><circle cx="80" cy="282" r="9"/><circle cx="200" cy="300" r="9"/><circle cx="320" cy="282" r="9"/><circle cx="430" cy="240" r="9"/><circle cx="500" cy="222" r="9"/><circle cx="575" cy="211" r="9"/><circle cx="650" cy="213" r="9"/><circle cx="725" cy="228" r="9"/><circle cx="860" cy="276" r="9"/><circle cx="1000" cy="300" r="9"/><circle cx="1120" cy="282" r="9"/></g>
     </g>
   </svg>
 
-  <h1 id="titulo" class="titulo" tabindex="-1">Giulia, quer jantar comigo semana que vem?</h1>
+  <h1 id="titulo" class="titulo" tabindex="-1">Kakauzinha, quer jantar comigo depois do dia 2 de janeiro?</h1>
 
-  <div id="giulia" class="ator">
+  <div id="kakau" class="ator">
     <p id="balao" class="balao" aria-live="polite"></p>
     <div class="sombra"></div>
-    <svg id="boneca" class="boneca" viewBox="0 0 260 380" role="img" aria-label="Giulia em versão desenho animado">
+    <svg id="boneca" class="boneca" viewBox="0 0 260 380" role="img" aria-label="Kakauzinha em versão desenho animado">
       <defs>
         <g id="flor"><circle cy="-4" r="3.2"/><circle cx="3.8" cy="-1.2" r="3.2"/><circle cx="2.4" cy="3.3" r="3.2"/><circle cx="-2.4" cy="3.3" r="3.2"/><circle cx="-3.8" cy="-1.2" r="3.2"/><circle r="1.8" fill="#ffd95e"/></g>
+        <g id="folha"><path d="M0 0q-12-2-14-10 10 0 14 10-6-10-1-17 6 7 1 17 4-10 14-10-2 8-14 10z"/></g>
       </defs>
       <g class="corpo" stroke="#2b1533" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-        <path class="cabelo-tras" fill="#432019" d="M130 18C66 16 34 58 37 120c2 48-14 84-9 128 3 22 18 30 32 20 6 14 24 15 32 4l76-2c10 12 26 10 32-4 16 8 30-2 32-22 4-42-11-78-9-124 3-62-29-104-93-102z"/>
+        <path class="cabelo-tras" fill="#3a211f" d="M84 238A15 15 0 0 1 58 240A15 15 0 0 1 36 226A14 14 0 0 1 24 204A14 14 0 0 1 20 180A15 15 0 0 1 20 154A15 15 0 0 1 24 128A15 15 0 0 1 28 102A15 15 0 0 1 40 78A15 15 0 0 1 56 56A16 16 0 0 1 78 38A16 16 0 0 1 104 27Q130 16 156 27A16 16 0 0 1 182 38A16 16 0 0 1 204 56A15 15 0 0 1 220 78A15 15 0 0 1 232 102A15 15 0 0 1 236 128A15 15 0 0 1 240 154A15 15 0 0 1 240 180A14 14 0 0 1 236 204A14 14 0 0 1 224 226A15 15 0 0 1 202 240A15 15 0 0 1 176 238z"/>
 
-        <g class="perna pe"><path d="M112 296v46" stroke-width="22"/><path d="M112 296v46" stroke="#d99b74" stroke-width="12"/><path fill="#33254a" d="M100 326h24v28q0 10-10 10H92q-8 0-8-8 0-7 8-9 8-2 8-9z"/></g>
-        <g class="perna pd"><path d="M148 296v46" stroke-width="22"/><path d="M148 296v46" stroke="#d99b74" stroke-width="12"/><path fill="#33254a" d="M160 326h-24v28q0 10 10 10h22q8 0 8-8 0-7-8-9-8-2-8-9z"/></g>
+        <g class="perna pe"><path d="M110 300v42" stroke-width="27"/><path d="M110 300v42" stroke="#d99a70" stroke-width="17"/><path fill="#d99a70" d="M99 340h22v18H86q-6 0-6-6 0-5 8-6 9-1 11-6z"/><path stroke-width="8" d="M82 362h40"/><path stroke="#f3b52e" stroke-width="4" d="M82 361h40M99 338h22M92 346l8 11"/></g>
+        <g class="perna pd"><path d="M150 300v42" stroke-width="27"/><path d="M150 300v42" stroke="#d99a70" stroke-width="17"/><path fill="#d99a70" d="M161 340h-22v18h35q6 0 6-6 0-5-8-6-9-1-11-6z"/><path stroke-width="8" d="M178 362h-40"/><path stroke="#f3b52e" stroke-width="4" d="M178 361h-40M161 338h-22M168 346l-8 11"/></g>
 
-        <path fill="#e6ab84" d="M118 172h24v24q14 2 22 10l-6 14h-56l-6-14q8-8 22-10z"/>
-        <path fill="#fffaf7" d="M104 214q26 12 52 0 2 18 2 30 14 32 24 62-52 18-104 0 10-30 24-62 0-12 2-30z"/>
-        <g fill="#e6336f" stroke="none"><use href="#flor" x="116" y="236"/><use href="#flor" x="145" y="246"/><use href="#flor" x="107" y="270"/><use href="#flor" x="134" y="276"/><use href="#flor" x="161" y="282"/><use href="#flor" x="95" y="298"/><use href="#flor" x="123" y="302"/><use href="#flor" x="149" y="304"/></g>
-        <path fill="none" stroke="#fffaf7" stroke-width="4" d="M108 216l14-22M152 216l-14-22"/>
-        <path fill="none" stroke="#d99a1c" stroke-width="2.5" d="M114 192q16 22 32 0"/><path fill="#bff0ff" stroke-width="2" d="M130 203l4 5-4 6-4-6z"/>
+        <path fill="#e2a67c" d="M116 172h28v22q18 2 26 12l-6 26H96l-6-26q8-10 26-12z"/>
+        <path fill="#2f6fe4" d="M91 222q19-12 39 0 20-12 39 0 5 14 0 30 20 28 26 64-65 18-130 0 6-36 26-64-5-16 0-30z"/>
+        <path fill="#f0772f" stroke-width="4" d="M68 303q62 18 124 0l3 14q-65 18-130 0z"/>
+        <path fill="none" stroke="#ffc94d" stroke-width="4" stroke-linecap="butt" d="M86 311v9M104 314v9M122 316v9M140 316v9M158 314v9M175 311v9"/>
+        <path fill="none" stroke="#1e4fb3" stroke-width="3.5" d="M92 253q38 11 76 0"/>
+        <g fill="#1f8a5b" stroke="none"><use href="#folha" x="112" y="272"/><use href="#folha" x="150" y="290"/><use href="#folha" x="92" y="296"/><use href="#folha" x="146" y="238"/></g>
+        <g fill="#ff8a3d" stroke="none"><use href="#flor" x="112" y="273"/><use href="#flor" x="150" y="291"/><use href="#flor" x="92" y="297"/><use href="#flor" x="146" y="239"/><use href="#flor" x="113" y="238"/><use href="#flor" x="146" y="267"/><use href="#flor" x="122" y="297"/><use href="#flor" x="174" y="296"/></g>
+        <path fill="none" stroke="#2f6fe4" stroke-width="5" d="M103 219l7-22M157 219l-7-22"/>
+        <path fill="none" stroke="#e0a92f" stroke-width="2.5" d="M113 192q17 26 34 0"/><circle cx="130" cy="210" r="5" fill="#f3b52e" stroke-width="2"/>
 
         <g class="cabeca">
-          <path fill="#efb891" d="M58 112c0-48 32-72 72-72s72 24 72 72c0 44-32 74-72 74s-72-30-72-74z"/>
-          <g fill="#ff7f94" stroke="none" opacity=".6"><ellipse cx="80" cy="146" rx="13" ry="8"/><ellipse cx="180" cy="146" rx="13" ry="8"/></g>
+          <path fill="#ebb088" d="M56 114c0-48 32-74 74-74s74 26 74 74c0 46-34 75-74 75s-74-29-74-75z"/>
+          <g fill="#f7667f" stroke="none" opacity=".55"><ellipse cx="80" cy="146" rx="13" ry="8"/><ellipse cx="180" cy="146" rx="13" ry="8"/></g>
           <g class="olhos">
-            <g class="olho"><ellipse cx="101" cy="120" rx="20" ry="24" fill="#fff" stroke-width="4"/><g class="iris"><circle cx="104" cy="122" r="14" fill="#7a431f" stroke="none"/><circle cx="104" cy="122" r="8.5" fill="#22101c" stroke="none"/><circle cx="109" cy="115" r="5" fill="#fff" stroke="none"/><circle cx="99" cy="128" r="2.4" fill="#fff" stroke="none"/></g><path fill="none" d="M82 111l-9-6M87 102l-6-8"/><path fill="none" stroke-width="6" d="M81 113q6-17 20-17t20 16"/></g>
-            <g class="olho"><ellipse cx="159" cy="120" rx="20" ry="24" fill="#fff" stroke-width="4"/><g class="iris"><circle cx="156" cy="122" r="14" fill="#7a431f" stroke="none"/><circle cx="156" cy="122" r="8.5" fill="#22101c" stroke="none"/><circle cx="161" cy="115" r="5" fill="#fff" stroke="none"/><circle cx="151" cy="128" r="2.4" fill="#fff" stroke="none"/></g><path fill="none" d="M178 111l9-6M173 102l6-8"/><path fill="none" stroke-width="6" d="M139 112q6-16 20-16t20 17"/></g>
+            <g class="olho"><ellipse cx="101" cy="120" rx="20" ry="24" fill="#fff" stroke-width="4"/><g class="iris"><circle cx="104" cy="122" r="14" fill="#4a2616" stroke="none"/><circle cx="104" cy="122" r="8.5" fill="#22101c" stroke="none"/><circle cx="109" cy="115" r="5" fill="#fff" stroke="none"/><circle cx="99" cy="128" r="2.4" fill="#fff" stroke="none"/></g><path fill="none" stroke-width="6" d="M82 112l-12-8"/><path fill="none" stroke-width="6" d="M81 113q6-17 20-17t20 16"/></g>
+            <g class="olho"><ellipse cx="159" cy="120" rx="20" ry="24" fill="#fff" stroke-width="4"/><g class="iris"><circle cx="156" cy="122" r="14" fill="#4a2616" stroke="none"/><circle cx="156" cy="122" r="8.5" fill="#22101c" stroke="none"/><circle cx="161" cy="115" r="5" fill="#fff" stroke="none"/><circle cx="151" cy="128" r="2.4" fill="#fff" stroke="none"/></g><path fill="none" stroke-width="6" d="M178 112l12-8"/><path fill="none" stroke-width="6" d="M139 112q6-16 20-16t20 17"/></g>
           </g>
           <g class="olhos-feliz" fill="none" stroke-width="6"><path d="M82 124q19-26 38 0M140 124q19-26 38 0"/></g>
-          <g class="sobrancelhas" fill="none" stroke="#432019" stroke-width="6"><path class="se" d="M84 87q14-10 30-3"/><path class="sd" d="M146 84q16-7 30 3"/></g>
+          <g class="sobrancelhas" fill="none" stroke="#27141a" stroke-width="8"><path class="se" d="M84 87q14-10 30-3"/><path class="sd" d="M146 84q16-7 30 3"/></g>
           <path fill="none" stroke="#b86f4e" stroke-width="3.5" d="M125 143q5 5 10 0"/>
-          <path class="boca sorriso" fill="#8c1f3f" stroke-width="4" d="M109 155q21 7 42 0-3 21-21 21t-21-21z"/>
+          <path class="boca sorriso" fill="none" stroke="#c04a5c" stroke-width="10" d="M109 155q21 7 42 0-3 21-21 21t-21-21z"/>
+          <path class="boca sorriso" fill="#8c1f3f" stroke-width="2.5" d="M109 155q21 7 42 0-3 21-21 21t-21-21z"/>
           <path class="boca sorriso" fill="#fff" stroke="none" d="M113 158q17 5 34 0-1 6-4 7-13 3-26 0-3-1-4-7z"/>
           <ellipse class="boca espanto" cx="130" cy="164" rx="9" ry="10" fill="#8c1f3f" stroke-width="4"/>
-          <path fill="#5a2c20" d="M118 28C78 30 50 60 48 112c-1 26-4 44-10 64 20-6 30-26 32-52 2-24 24-34 48-62 14 24 40 34 58 44 12 8 12 44 38 70 5-24 1-42 0-64C212 58 176 24 118 28z"/>
-          <path fill="none" stroke="#8a4a30" stroke-width="5" d="M66 84q10-24 32-34M150 48q30 8 42 36"/>
-          <g class="brincos" fill="none"><circle cx="58" cy="166" r="9" stroke-width="7"/><circle cx="58" cy="166" r="9" stroke="#f3b52e" stroke-width="3"/><circle cx="202" cy="166" r="9" stroke-width="7"/><circle cx="202" cy="166" r="9" stroke="#f3b52e" stroke-width="3"/></g>
-          <g class="oculos"><g fill="#43305f" fill-opacity=".93" stroke-width="8"><circle cx="100" cy="120" r="25"/><circle cx="160" cy="120" r="25"/></g><g fill="none" stroke="#f3b52e" stroke-width="4"><circle cx="100" cy="120" r="25"/><circle cx="160" cy="120" r="25"/><path d="M124 114q6-5 12 0"/></g><path fill="none" stroke="#fff" stroke-width="5" opacity=".7" d="M86 116l12-12M146 116l12-12"/></g>
+          <path fill="#472a25" d="M114 30C76 28 50 62 50 112A13 13 0 0 0 42 134A12 12 0 0 0 40 156A13 13 0 0 0 44 178A9 9 0 0 0 58 186A11 11 0 0 0 68 170A11 11 0 0 0 64 150A12 12 0 0 0 70 130A10 10 0 0 0 68 112C74 88 104 76 114 46z"/><path fill="#472a25" d="M114 30C176 22 210 60 210 112A13 13 0 0 1 218 134A12 12 0 0 1 220 156A13 13 0 0 1 216 178A9 9 0 0 1 202 186A11 11 0 0 1 192 170A11 11 0 0 1 196 150A12 12 0 0 1 190 130A10 10 0 0 1 192 112C186 88 134 80 114 46z"/>
+          <path fill="none" stroke="#7d4b38" stroke-width="4" d="M64 84q12-26 34-36M142 44q34 8 50 40M55 128q8 8 0 17t2 20M204 128q-8 8 0 17t-2 20"/>
+          <g class="brincos" fill="none"><circle cx="62" cy="190" r="7" stroke-width="7"/><circle cx="62" cy="190" r="7" stroke="#f3b52e" stroke-width="3"/><circle cx="198" cy="190" r="7" stroke-width="7"/><circle cx="198" cy="190" r="7" stroke="#f3b52e" stroke-width="3"/></g>
+          <g class="oculos">
+            <path fill="none" stroke-width="10" d="M124 113q6-6 12 0"/><path fill="none" stroke="#ff5fa8" stroke-width="4" d="M124 113q6-6 12 0"/>
+            <path fill="#ff8cc3" stroke-width="4.5" d="M128 114C124 92 104 86 90 92 80 84 64 80 50 86 58 92 60 98 60 104 54 106 50 112 50 118 58 118 62 124 66 132 72 150 92 156 108 150 122 145 130 132 128 114z"/><path fill="#ff8cc3" stroke-width="4.5" transform="matrix(-1 0 0 1 260 0)" d="M128 114C124 92 104 86 90 92 80 84 64 80 50 86 58 92 60 98 60 104 54 106 50 112 50 118 58 118 62 124 66 132 72 150 92 156 108 150 122 145 130 132 128 114z"/>
+            <circle cx="98" cy="121" r="23" fill="#ff4f6d" stroke-width="4"/><circle cx="162" cy="121" r="23" fill="#4cc4f0" stroke-width="4"/>
+            <g fill="none" stroke-width="3.5"><path stroke="#ffd0dc" d="M100 121q4-5 8 0 2 9-8 10-13-1-12-13 3-13 16-12 14 3 14 16"/><path stroke="#d8f5ff" transform="matrix(-1 0 0 1 260 0)" d="M100 121q4-5 8 0 2 9-8 10-13-1-12-13 3-13 16-12 14 3 14 16"/></g>
+            <g fill="#ffe27a" stroke="none"><circle cx="66" cy="94" r="3.4"/><circle cx="62" cy="113" r="2.8"/><circle cx="194" cy="94" r="3.4"/><circle cx="198" cy="113" r="2.8"/></g>
+            <path fill="none" stroke="#fff" stroke-width="4" opacity=".85" d="M82 114q3-8 9-10M146 114q3-8 9-10"/>
+          </g>
           <path class="suor" fill="#8fe3ff" stroke-width="3" d="M214 66q12 16 0 22-13-5 0-22z"/>
         </g>
-        <g class="braco be"><path d="M102 216Q84 236 80 262" fill="none" stroke-width="20"/><path d="M102 216Q84 236 80 262" fill="none" stroke="#e6ab84" stroke-width="10.5"/><circle cx="79" cy="266" r="9" fill="#e6ab84"/><path d="M74 253l14 4" stroke="#f3b52e" stroke-width="6"/></g>
-        <g class="braco bd"><path d="M158 216Q176 236 180 262" fill="none" stroke-width="20"/><path d="M158 216Q176 236 180 262" fill="none" stroke="#e6ab84" stroke-width="10.5"/><circle cx="181" cy="266" r="9" fill="#e6ab84"/></g>
+        <g class="braco be"><path d="M102 216Q84 236 80 262" fill="none" stroke-width="24"/><path d="M102 216Q84 236 80 262" fill="none" stroke="#e2a67c" stroke-width="14.5"/><circle cx="79" cy="266" r="10.5" fill="#e2a67c"/><path d="M74 253l14 4" stroke="#f3b52e" stroke-width="6"/></g>
+        <g class="braco bd"><path d="M158 216Q176 236 180 262" fill="none" stroke-width="24"/><path d="M158 216Q176 236 180 262" fill="none" stroke="#e2a67c" stroke-width="14.5"/><circle cx="181" cy="266" r="10.5" fill="#e2a67c"/></g>
       </g>
     </svg>
   </div>
@@ -227,6 +279,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
   <section id="mesa" class="mesa" aria-label="Escolha do dia" hidden>
     <div class="jantar" aria-hidden="true">
       <svg viewBox="0 0 360 110" stroke="#2b1533" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <clipPath id="atras-da-mesa"><path d="M-40-60h200V86H-40z"/></clipPath><g clip-path="url(#atras-da-mesa)"><g class="segredo dentinho-mesa" data-segredo="dente"><use href="#dente" transform="translate(30 42) scale(.85)"/></g></g>
         <ellipse cx="78" cy="88" rx="58" ry="15" fill="#fff"/><path fill="#ffd36b" d="M38 84q4-34 40-34t40 34q-40 12-80 0z"/><path fill="none" stroke="#d9962b" stroke-width="3" d="M52 78q10-20 26-10t26 8M60 64q18-10 34 6"/><path fill="#d8382f" d="M58 58q20-20 40 0-4 10-20 9t-20-9z"/><circle cx="78" cy="48" r="7" fill="#a5522f"/>
         <g class="vapor" fill="none" stroke="#fff" stroke-width="4"><path d="M58 34q-7-8 0-15t0-14"/><path d="M96 34q-7-8 0-15t0-14"/></g>
         <g transform="translate(74 0)"><path fill="#f3b52e" d="M160 96h40l-6-10h-28z"/><path fill="#fff" d="M172 40h16v46h-16z"/><path class="chama" fill="#ffb02e" d="M180 8q14 16 0 28-14-12 0-28z"/></g>
@@ -257,16 +310,16 @@ const CONFIG = {
   // WhatsApp que recebe a resposta: país + DDD + número
   whatsapp: '5573981358624',
   // Dias oferecidos (AAAA-MM-DD); 'outra' = opção "na outra semana"
-  dias: ['2026-12-28', '2026-12-29', '2026-12-30', 'outra'],
+  dias: ['2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09', 'outra'],
 };
-const FALAS = ['Ei, volta aqui!', 'Pega esse Não!', 'Quase peguei!', 'Esse Não corre demais!', 'Ele tem perninha!', 'Acho que o Não não quer', 'E o Sim ali, paradinho...'];
+const FALAS = ['Ei, volta aqui!', 'Pega esse Não!', 'Quase peguei!', 'Esse Não corre demais!', 'Accio Não!', 'Ele tem perninha!', 'Mais rápido que pomo de ouro!', 'Pior que arrancar siso!', 'Acho que o Não não quer', 'E o Sim ali, paradinho...'];
 
 const $ = id => document.getElementById(id);
-const palco = $('palco'), giu = $('giulia'), balao = $('balao'), sim = $('sim'), nao = $('nao'), titulo = $('titulo');
+const palco = $('palco'), kakau = $('kakau'), balao = $('balao'), sim = $('sim'), nao = $('nao'), titulo = $('titulo');
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const limita = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* g = pés da Giulia (centro); n = centro do Não */
+/* g = pés da Kakauzinha (centro); n = centro do Não */
 const g = { x: 0, y: 0, tx: 0, ty: 0 }, n = { x: 0, y: 0, tx: 0, ty: 0 };
 let W, H, gw, gh, tituloFim, noite = false, tentativas = 0, cacaAte = 0, ultimaFuga = 0, quadro = 0, antes = 0;
 
@@ -275,7 +328,7 @@ const casa = () => noite
   : { x: W / 2, y: Math.min(H * .79, H - 112) };
 
 function medir() {
-  W = palco.clientWidth; H = palco.clientHeight; gw = giu.offsetWidth; gh = giu.offsetHeight;
+  W = palco.clientWidth; H = palco.clientHeight; gw = kakau.offsetWidth; gh = kakau.offsetHeight;
   tituloFim = titulo.offsetTop + titulo.offsetHeight;
   const c = casa();
   g.x = g.tx = c.x; g.y = g.ty = c.y;
@@ -288,7 +341,7 @@ function medir() {
   desenhar();
 }
 function desenhar() {
-  giu.style.transform = `translate3d(${g.x - gw / 2}px,${g.y - gh}px,0)`;
+  kakau.style.transform = `translate3d(${g.x - gw / 2}px,${g.y - gh}px,0)`;
   nao.style.transform = `translate3d(${n.x - 58}px,${n.y - 31}px,0)`;
 }
 
@@ -308,7 +361,7 @@ function ajustarBalao(medirDeNovo = true) {
 }
 
 /* ───── A fuga ───── */
-function fugir(px, py, daGiulia = false) {
+function fugir(px, py, daKakau = false) {
   const agora = performance.now();
   if (noite || agora - ultimaFuga < 140) return;
   ultimaFuga = agora;
@@ -325,11 +378,11 @@ function fugir(px, py, daGiulia = false) {
   }
   n.tx = melhor.x; n.ty = melhor.y;
   nao.style.setProperty('--ox', px < n.x ? '28%' : '72%'); // olha pra quem persegue
-  if (!daGiulia) {
+  if (!daKakau) {
     tentativas++;
     palco.classList.add('fugiu');
     sim.style.setProperty('--cresce', Math.min(1 + tentativas * .06, 1.5));
-    giu.classList.remove('oi', 'cansada');
+    kakau.classList.remove('oi', 'cansada');
     if (agora > cacaAte || tentativas % 3 === 0) falar(FALAS[(Math.ceil(tentativas / 2) - 1) % FALAS.length]);
     cacaAte = agora + 3400;
   }
@@ -354,15 +407,15 @@ function passo(t) {
   const dx = g.tx - g.x, dy = g.ty - g.y, d = Math.hypot(dx, dy), v = Math.max(270, W * .42) * dt;
   const gAnda = d > 3;
   if (d > v) { g.x += dx / d * v; g.y += dy / d * v; } else { g.x = g.tx; g.y = g.ty; }
-  if (Math.abs(dx) > 6) giu.classList.toggle('vira', dx < 0);
-  giu.classList.toggle('corre', gAnda || cacando);
+  if (Math.abs(dx) > 6) kakau.classList.toggle('vira', dx < 0);
+  kakau.classList.toggle('corre', gAnda || cacando);
   if (cacando && Math.abs(g.x - n.x) < 74 && n.y > g.y - gh && t - ultimaFuga > 480) fugir(g.x, g.y - gh / 2, true);
 
   if (balao.classList.contains('on')) ajustarBalao(false);
   desenhar();
   if (cacando || gAnda || nAnda) { quadro = requestAnimationFrame(passo); return; }
-  giu.classList.remove('vira', 'corre'); nao.classList.remove('anda', 'medo');
-  if (!noite) { giu.classList.add('cansada'); clearTimeout(tCansada); tCansada = setTimeout(() => giu.classList.remove('cansada'), 1800); }
+  kakau.classList.remove('vira', 'corre'); nao.classList.remove('anda', 'medo');
+  if (!noite) { kakau.classList.add('cansada'); clearTimeout(tCansada); tCansada = setTimeout(() => kakau.classList.remove('cansada'), 1800); }
 }
 
 palco.addEventListener('pointermove', e => {
@@ -373,8 +426,8 @@ palco.addEventListener('pointermove', e => {
 nao.addEventListener('pointerdown', e => { e.preventDefault(); const o = palco.getBoundingClientRect(); fugir(e.clientX - o.left, e.clientY - o.top); });
 nao.addEventListener('click', e => { e.preventDefault(); fugir(n.x, n.y); }); // teclado
 
-$('boneca').addEventListener('click', () => { // toque nela: óculos escuros de Itacaré
-  if (giu.classList.toggle('de-oculos')) falar('Tô pronta!');
+$('boneca').addEventListener('click', () => { // toque nela: óculos da Luna Lovegood
+  if (kakau.classList.toggle('de-oculos')) falar('Tô vendo zonzóbulos!');
 });
 
 /* ───── Sim! ───── */
@@ -410,7 +463,7 @@ sim.addEventListener('click', async () => {
   if (noite) return;
   noite = true; cacaAte = 0;
   cancelAnimationFrame(quadro); quadro = 0;
-  giu.classList.remove('oi', 'cansada', 'corre', 'vira'); giu.classList.add('feliz');
+  kakau.classList.remove('oi', 'cansada', 'corre', 'vira'); kakau.classList.add('feliz');
   nao.classList.remove('anda', 'medo');
   balao.classList.remove('on');
   const fechada = await iris(true);
@@ -419,8 +472,9 @@ sim.addEventListener('click', async () => {
   titulo.textContent = 'Eba! Que dia fica bom pra você?';
   medir(); fechada?.cancel();
   iris(false); festa();
+  setTimeout(() => falar('Lumos!'), 700);
   titulo.focus({ preventScroll: true });
-  setTimeout(() => giu.classList.remove('feliz'), 3200);
+  setTimeout(() => kakau.classList.remove('feliz'), 3200);
 });
 
 /* ───── Dia ───── */
@@ -434,7 +488,7 @@ CONFIG.dias.forEach((s, i) => {
   b.type = 'button'; b.className = 'dia'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
   b.tabIndex = i ? -1 : 0;
   b.setAttribute('aria-label', nomeDia(s));
-  if (s === 'outra') { b.classList.add('outra'); b.innerHTML = 'na outra<b>semana</b>'; }
+  if (s === 'outra') { b.classList.add('outra'); b.innerHTML = 'outra<b>semana</b>'; }
   else b.innerHTML = `${fmt(s, { weekday: 'short' }).replace('.', '')}<b>${data(s).getDate()}</b>`;
   b.addEventListener('click', () => {
     escolhido = s;
@@ -462,8 +516,8 @@ function confirmar() {
   $('zap').href = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(outra
     ? 'Oi! Aceito o jantar 🥰 Mas pode ser na outra semana?'
     : `Oi! Aceito o jantar 🥰 Pode ser ${dia}?`);
-  giu.classList.add('feliz', 'de-oculos'); festa(34);
-  setTimeout(() => giu.classList.remove('feliz'), 4200);
+  kakau.classList.add('feliz', 'de-oculos'); festa(34);
+  setTimeout(() => kakau.classList.remove('feliz'), 4200);
 }
 combinar.addEventListener('click', () => escolhido && confirmar());
 $('trocar').addEventListener('click', () => {
@@ -472,14 +526,43 @@ $('trocar').addEventListener('click', () => {
   caixa.querySelector('[aria-checked=true]').focus();
 });
 
+/* ───── Segredos: girafa, pomo de ouro e dentinho ───── */
+const ACHOU = { girafa: 'Uma girafa?!', pomo: 'Peguei o pomo de ouro!', dente: 'Oi, dentinho! Usou fio dental?' };
+const achados = new Set();
+let ultimoSegredo = '';
+function espiar() {
+  const visiveis = [...document.querySelectorAll('[data-segredo]')].filter(s =>
+    s.dataset.segredo !== 'pomo' && s.dataset.segredo !== ultimoSegredo && (s.dataset.segredo !== 'dente' || !!s.closest('.mesa') === noite));
+  const s = visiveis[Math.floor(Math.random() * visiveis.length)];
+  ultimoSegredo = s.dataset.segredo;
+  s.classList.add('espia');
+  setTimeout(() => s.classList.remove('espia'), 3400);
+  setTimeout(espiar, 7000 + Math.random() * 5000);
+}
+setTimeout(espiar, 4500);
+// o pomo tem ritmo próprio: passa logo no começo e volta a cada 5 a 7 segundos
+function voarPomo() {
+  const p = document.querySelector('.pomo');
+  p.classList.add('espia');
+  setTimeout(() => p.classList.remove('espia'), 3400);
+  setTimeout(voarPomo, 5000 + Math.random() * 2000);
+}
+setTimeout(voarPomo, 1000);
+document.querySelectorAll('[data-segredo]').forEach(s => s.addEventListener('click', () => {
+  if (!s.classList.contains('espia')) return;
+  achados.add(s.dataset.segredo);
+  falar(ACHOU[s.dataset.segredo]);
+  if (achados.size === 3) { achados.clear(); festa(); setTimeout(() => falar('Achou todos! Malfeito feito.', 3000), 2400); }
+}));
+
 /* ───── Começo ───── */
 let tam;
 addEventListener('resize', () => { clearTimeout(tam); tam = setTimeout(medir, 80); });
 medir();
 document.fonts?.ready.then(() => { if (!tentativas && !noite) medir(); });
-giu.classList.add('oi');
+kakau.classList.add('oi');
 setTimeout(() => { if (!tentativas && !noite) falar('Oi! Essa sou eu!', 2600); }, 700);
-setTimeout(() => giu.classList.remove('oi'), 3600);
+setTimeout(() => kakau.classList.remove('oi'), 3600);
 </script>
 </body>
 </html>
